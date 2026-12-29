@@ -13,8 +13,8 @@ name = "buddy-cors-proxy"
 routes = [
   { pattern = "buddy-proxy.edgetx.org", custom_domain = true }
 ]
-# Set to false once the Buddy web app uses buddy-proxy.edgetx.org: requests to
-# workers.dev cannot be filtered by the WAF and always count against the quota.
-workers_dev = true
+# Keep this off: requests to workers.dev cannot be filtered by the WAF and always
+# count against the quota.
+workers_dev = false
 # Preview URLs would keep old versions of this worker reachable
 preview_urls = false
