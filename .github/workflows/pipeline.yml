@@ -11,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Deploy
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
       - name: Set environment for branch
         run: |
           if [[ $GITHUB_REF == 'refs/heads/master' ]]; then
@@ -20,8 +23,9 @@ jobs:
               echo "DEPLOY_ENV=staging" >> "$GITHUB_ENV"
           fi
       - name: Publish
-        uses: cloudflare/wrangler-action@2.0.0
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          command: publish --env ${{ env.DEPLOY_ENV }}
+          wranglerVersion: "4.51.0"
+          command: deploy --env ${{ env.DEPLOY_ENV }}

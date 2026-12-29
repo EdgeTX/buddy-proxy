@@ -1,12 +1,20 @@
-
-main = "index.js"
-compatibility_date = "2022-05-03"
+main = "src/index.ts"
+compatibility_date = "2023-11-08"
 
 name = "buddy-cors-proxy-dev"
 
 [env.staging]
 name = "buddy-cors-proxy-staging"
+workers_dev = true
+preview_urls = true
 
 [env.production]
 name = "buddy-cors-proxy"
-
+routes = [
+  { pattern = "buddy-proxy.edgetx.org", custom_domain = true }
+]
+# Set to false once the Buddy web app uses buddy-proxy.edgetx.org: requests to
+# workers.dev cannot be filtered by the WAF and always count against the quota.
+workers_dev = true
+# Preview URLs would keep old versions of this worker reachable
+preview_urls = false

@@ -3,3 +3,5 @@
 *-lock.*
 *.lock
 *.log
+.idea
+config.sh
